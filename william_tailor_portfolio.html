@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>William Tailor | Aviation Maintenance Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132040;
+    --steel: #1e3a5f;
+    --accent: #d4922a;
+    --accent-light: #f0b347;
+    --sky: #6eafd4;
+    --off-white: #f4f1eb;
+    --warm-gray: #c8bfb0;
+    --text-main: #1a1a2e;
+    --text-muted: #5a6680;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212,146,42,0.25);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: 0.12em; color: var(--off-white);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--warm-gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,146,42,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,146,42,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-diagonal {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 52%;
+    background: var(--navy-mid);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-accent-bar {
+    position: absolute; left: 0; bottom: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light), transparent);
+  }
+
+  .hero-left {
+    position: relative; z-index: 2;
+    padding: 8rem 3rem 6rem 6rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 2px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 0.95;
+    color: var(--off-white); text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.6rem;
+  }
+  h1 .accent-word { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: var(--warm-gray); max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(212,146,42,0.4);
+    color: var(--accent-light); border-radius: 2px;
+    background: rgba(212,146,42,0.08);
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: var(--accent); color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2rem; border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2rem;
+    padding: 8rem 4rem 6rem 6rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .headshot-wrap {
+    position: relative;
+    width: 160px; height: 160px; flex-shrink: 0;
+  }
+  .headshot-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    display: block;
+  }
+  .headshot-wrap::after {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,146,42,0.3);
+    pointer-events: none;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; width: 100%;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,146,42,0.2);
+    border-radius: 4px; padding: 1.6rem;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .stat-card:hover {
+    border-color: var(--accent);
+    background: rgba(212,146,42,0.08);
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.6rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-top: 0.4rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 48px;
+    height: 2px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; text-transform: uppercase;
+    color: var(--navy); line-height: 1.05;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: #fff; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 5rem; align-items: start;
+  }
+  .about-sidebar {}
+  .clearance-card {
+    background: var(--navy);
+    border-radius: 4px; padding: 2rem;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .clearance-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .clearance-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--off-white); text-transform: uppercase;
+  }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.35rem 0.75rem;
+    background: var(--off-white); color: var(--steel);
+    border: 1px solid rgba(30,58,95,0.2);
+    border-radius: 2px;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.8; color: #3a3a4a;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  /* ── KEY ACHIEVEMENTS ── */
+  #achievements { background: var(--off-white); }
+  .achieve-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .achieve-card {
+    background: #fff; border-radius: 4px;
+    padding: 2rem 1.8rem;
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .achieve-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  }
+  .achieve-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .achieve-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+  .achieve-text {
+    font-size: 0.88rem; line-height: 1.65; color: var(--text-muted);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--navy); }
+  #experience .section-title { color: var(--off-white); }
+  #experience .section-label { color: var(--accent); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 12px; top: 0; bottom: 0;
+    width: 2px; background: rgba(212,146,42,0.3);
+  }
+  .timeline-item {
+    position: relative; padding-left: 3rem;
+    margin-bottom: 3.5rem;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: 0; top: 4px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot::after {
+    content: ''; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--navy);
+  }
+  .timeline-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 800; text-transform: uppercase;
+    color: var(--off-white); line-height: 1.1; margin-bottom: 0.2rem;
+  }
+  .timeline-org {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--sky); margin-bottom: 1rem;
+  }
+  .timeline-bullets {
+    list-style: none; display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.9rem; line-height: 1.6;
+    color: var(--warm-gray); padding-left: 1rem; position: relative;
+  }
+  .timeline-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem;
+  }
+
+  /* ── TRAINING ── */
+  #training { background: var(--off-white); }
+  .training-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .training-card {
+    background: #fff; border-radius: 4px;
+    padding: 1.5rem 1.8rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    border: 1px solid rgba(30,58,95,0.1);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+    transition: border-color 0.2s;
+  }
+  .training-card:hover { border-color: var(--accent); }
+  .training-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--accent); line-height: 1; min-width: 50px;
+  }
+  .training-info {}
+  .training-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+  .training-type {
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+  .edu-card {
+    background: var(--navy);
+    border-radius: 4px; padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    border-left: 4px solid var(--accent);
+  }
+  .edu-icon { font-size: 2.2rem; }
+  .edu-degree {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 800; text-transform: uppercase;
+    color: var(--off-white);
+  }
+  .edu-school { font-size: 0.88rem; color: var(--sky); margin-top: 0.2rem; }
+  .edu-status {
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--accent); padding: 0.3rem 0.8rem; border-radius: 2px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--off-white); }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact .section-label::before {
+    content: ''; flex: 0 0 48px;
+    height: 2px; background: var(--accent);
+  }
+  .contact-sub {
+    font-size: 1rem; color: var(--warm-gray);
+    max-width: 480px; margin: -1.5rem auto 2.5rem;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2rem; border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .contact-link.primary {
+    background: var(--accent); color: var(--navy);
+  }
+  .contact-link.primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .contact-link.secondary {
+    background: transparent; color: var(--off-white);
+    border: 1px solid rgba(244,241,235,0.3);
+  }
+  .contact-link.secondary:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.78rem; color: rgba(200,191,176,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.4rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-diagonal { display: none; }
+    .hero-left { padding: 7rem 2rem 2rem; }
+    .hero-right { padding: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .achieve-grid { grid-template-columns: 1fr 1fr; }
+    .training-grid { grid-template-columns: 1fr; }
+    .edu-card { flex-wrap: wrap; }
+    .edu-status { margin-left: 0; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    h1 { font-size: 3rem; }
+    .stat-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .achieve-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">W. <span>Tailor</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-accent-bar"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">USN · Fullerton, CA · TS Clearance</div>
+    <h1>William<br /><span class="accent-word">Tailor</span></h1>
+    <p class="hero-tagline">Aviation Maintenance Specialist with 6+ years ensuring zero-mishap flight operations in high-tempo, multinational environments — from the flight deck to the field.</p>
+    <div class="hero-badges">
+      <span class="badge">Aircraft Maintenance</span>
+      <span class="badge">Team Leadership</span>
+      <span class="badge">Quality Assurance</span>
+      <span class="badge">COMSEC</span>
+      <span class="badge">MQ-8C · MH-60S</span>
+    </div>
+    <a class="hero-cta" href="#contact">Get In Touch ↓</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">5,000+</div>
+        <div class="stat-label">Mishap-Free Flight Hours</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1,886</div>
+        <div class="stat-label">Maintenance Tasks Executed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Maintenance Completion Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Personnel Trained & Qualified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-in">
+      <div class="about-sidebar">
+        <div class="section-label">Who I Am</div>
+        <div class="clearance-card">
+          <div class="clearance-title">Security Clearance</div>
+          <div class="clearance-value">Top Secret</div>
+        </div>
+        <div class="section-label" style="margin-bottom:0.6rem;">Core Competencies</div>
+        <div class="skills-list">
+          <span class="skill-tag">Aircraft Maintenance</span>
+          <span class="skill-tag">Inventory Management</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Technical Inspections</span>
+          <span class="skill-tag">Compliance Auditing</span>
+          <span class="skill-tag">Maintenance Training</span>
+          <span class="skill-tag">Troubleshooting</span>
+          <span class="skill-tag">Quality Assurance</span>
+          <span class="skill-tag">Records Management</span>
+          <span class="skill-tag">COMSEC</span>
+          <span class="skill-tag">Laser Safety</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Built for the Flight Line</h2>
+        <p>I'm William Tailor, an Aviation Maintenance Specialist currently serving in the United States Navy. Over the course of six years, I've built a reputation for leading high-performing teams under pressure — ensuring aircraft are always mission-ready and every technician under my supervision is qualified, confident, and safe.</p>
+        <p>Whether it's overseeing multinational training exercises, managing classified COMSEC equipment with zero discrepancies, or conducting complex corrective maintenance across hundreds of documented discrepancies, I take pride in doing the job right the first time. I don't just fix aircraft — I build the systems, habits, and people that keep them flying.</p>
+        <p>Outside the hangar, I'm working toward an Associate of Science in Business Administration at Orange Coast College, because I believe the best maintenance leaders are also sharp strategic thinkers. I'm based in Fullerton, CA and open to roles where operational excellence and team leadership matter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-label fade-in">Impact</div>
+    <h2 class="section-title fade-in">Key Achievements</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">✈️</div>
+        <div class="achieve-title">Zero-Mishap Leadership</div>
+        <div class="achieve-text">Led teams through over 5,000 mishap-free flight hours across high-tempo domestic and international operations, consistently achieving a 98%+ maintenance completion rate.</div>
+      </div>
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">🔐</div>
+        <div class="achieve-title">Flawless Compliance Programs</div>
+        <div class="achieve-text">Managed laser safety and COMSEC programs — conducting detailed inventories, audits, and personnel training with zero discrepancies and 100% regulatory compliance.</div>
+      </div>
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">👥</div>
+        <div class="achieve-title">65% Readiness Improvement</div>
+        <div class="achieve-text">Trained and qualified over 30 personnel in critical maintenance roles — inspectors, plane captains, and avionics technicians — increasing unit readiness by 65% and supporting multiple promotions and commendations.</div>
+      </div>
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">🛠️</div>
+        <div class="achieve-title">200+ Discrepancies Resolved</div>
+        <div class="achieve-text">Conducted corrective maintenance, conditional inspections, and special assessments across 200+ discrepancies and 88 inspection items — maintaining aircraft availability and flight schedule integrity.</div>
+      </div>
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">🌐</div>
+        <div class="achieve-title">Multinational Operations</div>
+        <div class="achieve-text">Supported joint military exercises including casualty evacuation, aerial interdiction, and maritime security ops — coordinating 612 maintenance actions and 932 incident-free hours across multi-unit deployments.</div>
+      </div>
+      <div class="achieve-card fade-in">
+        <div class="achieve-icon">📋</div>
+        <div class="achieve-title">36 Training Sessions Delivered</div>
+        <div class="achieve-text">Delivered 36 technical and compliance training sessions on maintenance best practices, safety standards, and equipment operation — with zero deficiencies noted during subsequent external inspections.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label fade-in">Career</div>
+    <h2 class="section-title fade-in">Professional Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2019 – Present</div>
+        <div class="timeline-role">Aviation Maintenance Team Lead</div>
+        <div class="timeline-org">United States Navy</div>
+        <ul class="timeline-bullets">
+          <li>Supervised 12 technicians executing 1,886 scheduled and unscheduled maintenance tasks, 6 in-depth inspections, and 6 post-maintenance check flights across multinational training operations.</li>
+          <li>Managed certification programs qualifying personnel in quality assurance, airframe inspections, aircraft launch/recovery, and communications handling.</li>
+          <li>Administered COMSEC and laser safety programs; conducted classified equipment inventory audits with zero discrepancies.</li>
+          <li>Led joint military exercise maintenance efforts: 612 maintenance actions, 4 major inspections, 8 operational check flights, 932 incident-free flight hours.</li>
+          <li>Delivered 36 technical and compliance training sessions, contributing to a 65% improvement in unit readiness and zero deficiencies in external inspections.</li>
+          <li>Resolved 200+ discrepancies and 88 inspection items, supporting over 3,500 safe flight hours and maintaining a 98% maintenance completion rate.</li>
+          <li>Updated safety procedures and equipment kits for eye protection compliance — enabling live-fire operations and passing quality assurance audits.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING & EDUCATION -->
+<section id="training">
+  <div class="container">
+    <div class="section-label fade-in">Credentials</div>
+    <h2 class="section-title fade-in">Training & Education</h2>
+    <div class="training-grid">
+      <div class="training-card fade-in">
+        <div class="training-year">2023</div>
+        <div class="training-info">
+          <div class="training-name">Collateral Duty Quality Assurance Representative</div>
+          <div class="training-type">Military Qualification · United States Navy</div>
+        </div>
+      </div>
+      <div class="training-card fade-in">
+        <div class="training-year">2022</div>
+        <div class="training-info">
+          <div class="training-name">MQ-8C Organizational Avionics & Electrical Maintenance Technician</div>
+          <div class="training-type">Military Qualification · United States Navy</div>
+        </div>
+      </div>
+      <div class="training-card fade-in">
+        <div class="training-year">2021</div>
+        <div class="training-info">
+          <div class="training-name">MH-60S Avionics System Maintenance Technician</div>
+          <div class="training-type">Military Qualification · United States Navy</div>
+        </div>
+      </div>
+      <div class="training-card fade-in">
+        <div class="training-year">2019</div>
+        <div class="training-info">
+          <div class="training-name">Basic Military Training</div>
+          <div class="training-type">United States Navy</div>
+        </div>
+      </div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Associate of Science — Business Administration</div>
+        <div class="edu-school">Orange Coast College · Costa Mesa, CA</div>
+      </div>
+      <div class="edu-status">In Progress · Fall 2027</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label fade-in">Connect</div>
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <p class="contact-sub fade-in">Open to opportunities in aviation maintenance, operations leadership, and defense-sector roles. Let's connect.</p>
+    <div class="contact-links fade-in">
+      <a class="contact-link primary" href="mailto:williamagtailor@gmail.com">
+        ✉ Email Me
+      </a>
+      <a class="contact-link secondary" href="https://www.linkedin.com/in/william-tailor-aba78334b" target="_blank" rel="noopener">
+        in LinkedIn
+      </a>
+      <a class="contact-link secondary" href="tel:+15037800564">
+        ☎ (503) 780-0564
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 William Tailor · Aviation Maintenance Specialist · Fullerton, CA
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
